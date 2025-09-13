@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOATSPIRE — Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .shadow-soft{box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .card{transition:transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-4px); box-shadow:0 14px 28px rgba(0,0,0,.12)}
+    .drawer{transform:translateX(100%);transition:transform .25s ease}
+    .drawer.open{transform:translateX(0)}
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-4">
+          <button id="menuBtn" class="lg:hidden p-2" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5m-16.5 5.25h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+          <a href="#" class="font-extrabold text-xl tracking-tight">GOATSPIRE</a>
+        </div>
+        <nav id="nav" class="hidden lg:flex items-center gap-6 text-sm">
+          <a href="#new" class="hover:underline">New Arrivals</a>
+          <a href="#tshirts" class="hover:underline">T‑Shirts</a>
+          <a href="#outerwears" class="hover:underline">Outerwears</a>
+          <a href="#accessories" class="hover:underline">Accessories</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <button id="searchBtn" class="p-2" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+          </button>
+          <button id="cartBtn" class="relative p-2" aria-label="Open cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.25 3.75h2.386a1.5 1.5 0 0 1 1.46 1.12l.421 1.69m0 0L8.25 15.75h8.5l2.306-7.19a1.5 1.5 0 0 0-1.434-1.94H6.517m0 0L5.517 6"/><circle cx="9.5" cy="19.25" r=".9"/><circle cx="16.5" cy="19.25" r=".9"/></svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-neutral-900 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Streetwear washed tee & hoodie</h1>
+        <p class="mt-4 text-neutral-300 max-w-xl">Minimal site. Fast checkout. Clean product grid. Perfect cho shop bán qua Facebook muốn có trang giới thiệu & giỏ hàng nhẹ.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#new" class="inline-flex items-center px-5 py-3 rounded-xl bg-white text-neutral-900 font-semibold shadow-soft">Xem New Arrivals</a>
+          <a href="#contact" class="inline-flex items-center px-5 py-3 rounded-xl ring-1 ring-white/30">Địa chỉ cửa hàng</a>
+        </div>
+      </div>
+      <div class="bg-white/5 rounded-2xl aspect-[4/3]"></div>
+    </div>
+  </section>
+
+  <!-- Category pills -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-wrap gap-2 text-sm">
+      <a href="#tshirts" class="px-4 py-2 rounded-full bg-white ring-1 ring-neutral-200">T‑Shirts</a>
+      <a href="#outerwears" class="px-4 py-2 rounded-full bg-white ring-1 ring-neutral-200">Outerwears</a>
+      <a href="#jeans" class="px-4 py-2 rounded-full bg-white ring-1 ring-neutral-200">Jeans</a>
+      <a href="#shorts" class="px-4 py-2 rounded-full bg-white ring-1 ring-neutral-200">Shorts</a>
+      <a href="#accessories" class="px-4 py-2 rounded-full bg-white ring-1 ring-neutral-200">Accessories</a>
+    </div>
+  </section>
+
+  <!-- Product Grids -->
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- New Arrivals -->
+    <section id="new" class="py-8">
+      <div class="flex items-end justify-between">
+        <h2 class="text-2xl md:text-3xl font-extrabold">New Arrivals</h2>
+        <a href="#all" class="text-sm underline">Xem tất cả</a>
+      </div>
+      <div id="grid-new" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- T‑Shirts -->
+    <section id="tshirts" class="py-8 border-t">
+      <h2 class="text-2xl md:text-3xl font-extrabold">T‑Shirts</h2>
+      <div id="grid-tshirts" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Outerwears -->
+    <section id="outerwears" class="py-8 border-t">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Outerwears</h2>
+      <div id="grid-outer" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Accessories -->
+    <section id="accessories" class="py-8 border-t">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Accessories</h2>
+      <div id="grid-acc" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Store Info / Footer -->
+  <footer id="contact" class="mt-12 bg-white border-t">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-bold mb-2">Cửa hàng</h3>
+        <p>Saigon: 173 Huỳnh Văn Bánh, Phú Nhuận</p>
+        <p>Hanoi: 974 Đường Láng, Đống Đa</p>
+        <p class="mt-2 text-sm text-neutral-500">Email: hello@goatspire.vn • 08xx xxx xxx</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-2">Hỗ trợ</h3>
+        <ul class="space-y-1 text-sm">
+          <li><button class="underline" onclick="toggleSizeGuide(true)">Hướng dẫn chọn size</button></li>
+          <li><a class="underline" href="#">Hướng dẫn mua hàng</a></li>
+          <li><a class="underline" href="#">Quy cách đổi hàng</a></li>
+          <li><a class="underline" href="https://shopee.vn" target="_blank" rel="noopener">Shop Shopee</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-2">Theo dõi</h3>
+        <div class="flex gap-3">
+          <a href="#" class="underline">Facebook</a>
+          <a href="#" class="underline">Instagram</a>
+          <a href="#" class="underline">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="py-6 text-center text-xs text-neutral-500 border-t">© 2025 GOATSPIRE. All rights reserved.</div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="drawer" class="drawer fixed right-0 top-0 h-full w-full max-w-md bg-white border-l shadow-xl z-[60]">
+    <div class="flex items-center justify-between p-4 border-b">
+      <h3 class="font-bold text-lg">Giỏ hàng</h3>
+      <button onclick="toggleCart(false)" aria-label="Close" class="p-2">✕</button>
+    </div>
+    <div id="cartItems" class="p-4 space-y-3 overflow-y-auto h-[calc(100%-200px)]"></div>
+    <div class="p-4 border-t space-y-3">
+      <div class="flex justify-between font-semibold">
+        <span>Tổng</span>
+        <span id="cartTotal">0₫</span>
+      </div>
+      <button class="w-full py-3 rounded-xl bg-black text-white font-semibold" onclick="checkout()">Thanh toán nhanh</button>
+      <p class="text-xs text-neutral-500">Gợi ý: có thể trỏ nút này sang Shopee/Zalo OA/Inbox Facebook.</p>
+    </div>
+  </aside>
+
+  <!-- Mobile Nav -->
+  <div id="mobileNav" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="toggleMobileNav(false)"></div>
+    <div class="absolute left-0 top-0 h-full w-72 bg-white p-6 space-y-4">
+      <a href="#new" class="block">New Arrivals</a>
+      <a href="#tshirts" class="block">T‑Shirts</a>
+      <a href="#outerwears" class="block">Outerwears</a>
+      <a href="#accessories" class="block">Accessories</a>
+      <a href="#contact" class="block">Contact</a>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div id="sizeGuide" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="toggleSizeGuide(false)"></div>
+    <div class="absolute right-1/2 translate-x-1/2 top-16 w-[min(680px,92vw)] bg-white rounded-2xl p-6 shadow-soft">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg">Hướng dẫn chọn size</h3>
+        <button class="p-2" onclick="toggleSizeGuide(false)">✕</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 text-sm">
+        <div>
+          <h4 class="font-semibold mb-2">Size T‑Shirt</h4>
+          <table class="w-full text-left border text-xs">
+            <thead class="bg-neutral-50"><tr><th class="p-2">Size</th><th class="p-2">Cân nặng (kg)</th><th class="p-2">Dài (cm)</th><th class="p-2">Ngang (cm)</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2">M</td><td class="p-2">&lt;60</td><td class="p-2">74</td><td class="p-2">55</td></tr>
+              <tr><td class="p-2">L</td><td class="p-2">60–70</td><td class="p-2">77</td><td class="p-2">57</td></tr>
+              <tr><td class="p-2">XL</td><td class="p-2">70–85</td><td class="p-2">79</td><td class="p-2">59</td></tr>
+              <tr><td class="p-2">XXL</td><td class="p-2">&gt;85</td><td class="p-2">81</td><td class="p-2">61</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-semibold">Ghi chú</h4>
+          <ul class="list-disc pl-5 text-neutral-700">
+            <li>Áo form rộng, nếu thích ôm gọn nên chọn nhỏ hơn 1 size.</li>
+            <li>Hàng washed có thể sai số ±1–2cm.</li>
+            <li>Inbox Facebook/Zalo để tư vấn thêm.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Demo data (thay bằng dữ liệu thật hoặc CMS) ---
+    const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+    const products = [
+      {id:'tee-money', title:'MONEY COUNTER WASHED TEE IN BLACK', price:550000, cat:'tshirts', new:true},
+      {id:'tee-flame', title:'FLAME GOATSPIRE WASHED TEE IN BLACK', price:550000, cat:'tshirts', new:true},
+      {id:'hoodie-zip', title:'NEW LOGO WASHED ZIP HOODIE IN BROWN', price:750000, cat:'outer', new:true},
+      {id:'sweatpants', title:'SMKR SWEAT PANTS IN BLACK', price:700000, cat:'outer', new:true},
+      {id:'sunnies', title:'CLAWS VINTAGE SUNGLASSES', price:600000, cat:'acc'},
+      {id:'meshshort', title:'MESH SHORT IN WHITE', price:550000, cat:'acc'}
+    ];
+
+    const grids = {
+      new: document.getElementById('grid-new'),
+      tshirts: document.getElementById('grid-tshirts'),
+      outer: document.getElementById('grid-outer'),
+      acc: document.getElementById('grid-acc'),
+    };
+
+    function cardTemplate(p){
+      return `
+        <div class="card bg-white rounded-2xl overflow-hidden border">
+          <div class="aspect-[4/5] bg-neutral-100"></div>
+          <div class="p-3">
+            <p class="line-clamp-1 text-sm">${p.title}</p>
+            <div class="mt-1 font-semibold">${currency.format(p.price)}</div>
+            <div class="mt-3 flex items-center gap-2">
+              <button class="px-3 py-2 text-sm rounded-xl bg-black text-white" onclick="addToCart('${p.id}')">Thêm vào giỏ</button>
+              <a href="#" class="text-sm underline">Chi tiết</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function render(){
+      grids.new.innerHTML = products.filter(p=>p.new).map(cardTemplate).join('');
+      grids.tshirts.innerHTML = products.filter(p=>p.cat==='tshirts').map(cardTemplate).join('');
+      grids.outer.innerHTML = products.filter(p=>p.cat==='outer').map(cardTemplate).join('');
+      grids.acc.innerHTML = products.filter(p=>p.cat==='acc').map(cardTemplate).join('');
+    }
+
+    // --- Cart logic (localStorage) ---
+    const CART_KEY = 'goatspire_cart_v1';
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY)||'[]'); }
+    function saveCart(items){ localStorage.setItem(CART_KEY, JSON.stringify(items)); updateCartBadge(); }
+    function addToCart(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      const cart = getCart();
+      const found = cart.find(x=>x.id===id);
+      if(found){ found.qty += 1; } else { cart.push({id:p.id, title:p.title, price:p.price, qty:1}); }
+      saveCart(cart); toggleCart(true); renderCart();
+    }
+    function removeFromCart(id){
+      const cart = getCart().filter(x=>x.id!==id); saveCart(cart); renderCart();
+    }
+    function updateQty(id,delta){
+      const cart = getCart().map(x=> x.id===id ? {...x, qty: Math.max(1, x.qty+delta)} : x );
+      saveCart(cart); renderCart();
+    }
+    function cartTotal(){ return getCart().reduce((s,x)=> s + x.price*x.qty, 0); }
+    function updateCartBadge(){ document.getElementById('cartCount').textContent = getCart().reduce((s,x)=>s+x.qty,0); }
+    function renderCart(){
+      const el = document.getElementById('cartItems');
+      const items = getCart();
+      if(items.length===0){ el.innerHTML = '<p class="text-sm text-neutral-500">Giỏ hàng đang trống.</p>'; }
+      else{
+        el.innerHTML = items.map(x=>`
+          <div class="flex items-center justify-between gap-3 border rounded-xl p-3">
+            <div>
+              <div class="font-medium text-sm">${x.title}</div>
+              <div class="text-xs text-neutral-500">${currency.format(x.price)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-2 rounded-lg ring-1" onclick="updateQty('${x.id}',-1)">-</button>
+              <span>${x.qty}</span>
+              <button class="px-2 rounded-lg ring-1" onclick="updateQty('${x.id}',1)">+</button>
+              <button class="ml-2 text-sm underline" onclick="removeFromCart('${x.id}')">Xóa</button>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('cartTotal').textContent = currency.format(cartTotal());
+    }
+
+    function checkout(){
+      // Tuỳ chọn: chuyển sang Shopee/Zalo/Facebook với nội dung giỏ hàng.
+      const items = getCart();
+      const msg = items.map(x=>`• ${x.title} x${x.qty} — ${currency.format(x.price*x.qty)}`).join('%0A');
+      const total = currency.format(cartTotal());
+      const url = `https://m.me/yourpage?ref=order&text=Đặt hàng%0A${msg}%0ATổng: ${total}`;
+      window.open(url, '_blank');
+    }
+
+    function toggleCart(open){ document.getElementById('drawer').classList.toggle('open', !!open); }
+    function toggleMobileNav(open){ document.getElementById('mobileNav').classList.toggle('hidden', !open); }
+    function toggleSizeGuide(open){ document.getElementById('sizeGuide').classList.toggle('hidden', !open); }
+
+    // events
+    document.getElementById('cartBtn').addEventListener('click', ()=>{toggleCart(true); renderCart();});
+    document.getElementById('menuBtn').addEventListener('click', ()=>toggleMobileNav(true));
+
+    render(); updateCartBadge();
+  </script>
+</body>
+</html>
